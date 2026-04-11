@@ -36,9 +36,14 @@ This repository includes a declarative Jenkins pipeline in `Jenkinsfile`.
    - `SUITE_TYPE`: `Full suite` or `Partial suite`
    - `SPEC_FILE`: choose the spec file to run when `Partial suite` is selected
    - `WORKERS`: number of Playwright workers (default `1`)
-   - `BROWSER`: choose `chromium`, `firefox`, or `webkit`
+   - `BROWSERS`: comma-separated browsers to run, for example:
+     - `chromium`
+     - `chromium,firefox`
+     - `chromium,firefox,webkit`
 
 > Note: `SPEC_FILE` is only used when `Partial suite` is selected.
+
+> Tip: To use a checkbox-style multi-select for `BROWSERS`, install the Jenkins `Extended Choice Parameter` plugin and configure a checkbox parameter named `BROWSERS` with values `chromium`, `firefox`, and `webkit`.
 
 5. Run the job.
 

@@ -26,10 +26,10 @@ pipeline {
       defaultValue: '1',
       description: 'Number of Playwright workers to use.'
     )
-    choice(
-      name: 'BROWSER',
-      choices: ['chromium', 'firefox', 'webkit'],
-      description: 'Browser to use for the Playwright run.'
+    string(
+      name: 'BROWSERS',
+      defaultValue: 'chromium',
+      description: 'Comma-separated list of browsers to use. Example: chromium,firefox'
     )
   }
 
@@ -72,9 +72,13 @@ pipeline {
       steps {
         script {
           def workers = params.WORKERS ?: '1'
-          def browser = params.BROWSER ?: 'chromium'
+          def browsers = params.BROWSERS.tokenize(',').collect { it.trim() }.findAll { it }
+          if (!browsers) {
+            browsers = ['chromium']
+          }
+          def browserArgs = browsers.collect { "--project=${it}" }.join(' ')
           def suiteCommand = params.SUITE_TYPE == 'Partial suite' ? params.SPEC_FILE : ''
-          def command = "npx playwright test ${suiteCommand} --project=${browser} --workers=${workers} --reporter=html,junit"
+          def command = "npx playwright test ${suiteCommand} ${browserArgs} --workers=${workers} --reporter=html,junit"
 
           if (isUnix()) {
             sh command
