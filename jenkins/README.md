@@ -32,6 +32,14 @@ This repository includes a declarative Jenkins pipeline in `Jenkinsfile`.
 
 4. Save the job.
 
+5. Configure build parameters when you run the job:
+   - `SUITE_TYPE`: `Full suite` or `Partial suite`
+   - `SPEC_FILE`: choose the spec file to run when `Partial suite` is selected
+   - `WORKERS`: number of Playwright workers (default `1`)
+   - `BROWSER`: choose `chromium`, `firefox`, or `webkit`
+
+> Note: `SPEC_FILE` is only used when `Partial suite` is selected.
+
 5. Run the job.
 
 ## If Jenkins cannot access your repo via SCM

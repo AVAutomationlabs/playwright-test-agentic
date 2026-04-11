@@ -1,6 +1,38 @@
 pipeline {
   agent any
 
+  parameters {
+    choice(
+      name: 'SUITE_TYPE',
+      choices: ['Full suite', 'Partial suite'],
+      description: 'Run the full test suite or a single spec file.'
+    )
+    choice(
+      name: 'SPEC_FILE',
+      choices: [
+        'tests/example.spec.ts',
+        'tests/seed.spec.ts',
+        'tests/saucedemo/happy-path.spec.ts',
+        'tests/saucedemo/navigation.spec.ts',
+        'tests/saucedemo/order.spec.ts',
+        'tests/saucedemo/security.spec.ts',
+        'tests/saucedemo/seed.spec.ts',
+        'tests/saucedemo/validation.spec.ts'
+      ],
+      description: 'Select a spec file when Partial suite is selected.'
+    )
+    string(
+      name: 'WORKERS',
+      defaultValue: '1',
+      description: 'Number of Playwright workers to use.'
+    )
+    choice(
+      name: 'BROWSER',
+      choices: ['chromium', 'firefox', 'webkit'],
+      description: 'Browser to use for the Playwright run.'
+    )
+  }
+
   environment {
     CI = 'true'
   }
@@ -39,10 +71,15 @@ pipeline {
     stage('Run Playwright tests') {
       steps {
         script {
+          def workers = params.WORKERS ?: '1'
+          def browser = params.BROWSER ?: 'chromium'
+          def suiteCommand = params.SUITE_TYPE == 'Partial suite' ? params.SPEC_FILE : ''
+          def command = "npx playwright test ${suiteCommand} --project=${browser} --workers=${workers} --reporter=html,junit"
+
           if (isUnix()) {
-            sh 'npx playwright test --reporter=html,junit'
+            sh command
           } else {
-            bat 'npx playwright test --reporter=html,junit'
+            bat command
           }
         }
       }
