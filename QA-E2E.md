@@ -1,13 +1,13 @@
  # End-to-End QA Workflow with Natural Language
 
  ## Workflow Overview
-This prompt guides you through a complete 6-step QA workflow using MCP servers and AI agents to go from user story to committed automated test scripts.
+This prompt guides you through a complete 7-step QA workflow using MCP servers and AI agents to go from user story to committed automated test scripts.
 
 ### 🎯 STEP 1: Read User Story
 
 **Prompt:**
 ```
-I need to start a new testing workflow. Please read the user story from the file:user-stories/saucedemo-card.md
+I need to start a new testing workflow. Please read the user story from the file:user-stories/saucedemo-order.md
 
 Summarize the key requirements, acceptance criteria, and testing scope.
 ```
@@ -200,6 +200,17 @@ Include:
 - Complete test coverage analysis
 - Evidence and screenshots attached
 
+## STEP 6: Create Test Report
+
+```
+Read the Github-commit.md file and execute the prompts present in the file
+```
+**Expected Output:**
+- New branch created
+- Code committed and pushed to new brranch
+- Raise the PR
+
+
 ## Complete Workflow Execution
 
 ### Single Combined Prompt (for Video Demo):
@@ -230,6 +241,11 @@ Compile results from Step 3 (manual testing), Step 4 (script generation), and St
 Include PASS/FAIL status, healing summary, defects log, and test coverage analysis.
 
 
+
 Execute this complete workflow and provide status update for each step.
+
+
+# STEP 7 - Commit to Github 
+Create the branch and push the code. Later raise the PR
 
 ```
